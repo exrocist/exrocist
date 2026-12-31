@@ -1,0 +1,332 @@
+:root {
+  --gold: #ffd166;
+  --text: #fff7ed;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Outfit', sans-serif;
+  background: #0d0806;
+  color: var(--text);
+}
+
+#canvasContainer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  touch-action: none;
+}
+
+.hud-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 18px 8px;
+  pointer-events: none;
+}
+
+.hud-top > * {
+  pointer-events: auto;
+}
+
+.countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(18, 10, 6, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 209, 102, 0.4);
+  font-size: 0.92rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.pill-label {
+  color: var(--gold);
+}
+
+.pill-time {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(18, 10, 6, 0.72);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.hud-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+  pointer-events: none;
+}
+
+.hud-bottom > * {
+  pointer-events: auto;
+}
+
+.toast-msg {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 240, 224, 0.92);
+  background: rgba(20, 12, 8, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 209, 102, 0.22);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  max-width: 90%;
+}
+
+.btn-cozy {
+  width: 100%;
+  max-width: 340px;
+  border: none;
+  border-radius: 16px;
+  padding: 14px 20px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #1f1209;
+  background: linear-gradient(135deg, #ffd166, #ff8c42);
+  box-shadow: 0 10px 26px rgba(255, 140, 66, 0.4);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.btn-cozy:active {
+  transform: scale(0.96);
+}
+
+.santa-dialog {
+  width: 100%;
+  max-width: 400px;
+  background: rgba(18, 10, 7, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 209, 102, 0.38);
+  border-radius: 20px;
+  padding: 14px 16px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+.santa-dialog.hidden {
+  display: none;
+}
+
+.santa-speaker {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--gold);
+  margin-bottom: 4px;
+  letter-spacing: 0.04em;
+}
+
+.santa-line {
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #fff7ed;
+  margin-bottom: 12px;
+}
+
+.santa-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-chip {
+  flex: 1 1 auto;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.btn-chip.gold {
+  background: linear-gradient(135deg, #ffd166, #ff8c42);
+  color: #1f1209;
+  border: none;
+}
+
+.btn-chip:active {
+  transform: scale(0.95);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.door-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.door-input {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  text-align: center;
+  outline: none;
+  margin-bottom: 8px;
+}
+
+.door-input:focus {
+  border-color: var(--gold);
+}
+
+.door-error {
+  min-height: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ff6b6b;
+  margin-bottom: 10px;
+}
+
+@keyframes modalShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.shake {
+  animation: modalShake 0.25s ease 2;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(10, 6, 4, 0.76);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 370px;
+  padding: 28px 22px;
+  border-radius: 26px;
+  text-align: center;
+  background: linear-gradient(180deg, #2e1a11, #1c100a);
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+}
+
+.close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  cursor: pointer;
+}
+
+.modal-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gold);
+  background: rgba(255, 209, 102, 0.14);
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.modal-year {
+  font-size: 3.6rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #fff, var(--gold), #ff8c42);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+
+.modal-text {
+  font-size: 0.94rem;
+  color: #f3e5d8;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.fortune-box {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px dashed rgba(255, 209, 102, 0.45);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 18px;
+}
+
+.fortune-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+#fortuneText {
+  font-size: 0.98rem;
+  font-weight: 600;
+}

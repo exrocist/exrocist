@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D 2027 Orman Evi 🎄🔥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 3D Sahne Konteyneri -->
+  <div id="canvasContainer"></div>
+
+  <!-- Üst HUD -->
+  <header class="hud-top">
+    <div class="countdown-pill">
+      <span class="pill-label">✨ 2027'ye</span>
+      <span class="pill-time" id="countdownText">00:00:00</span>
+    </div>
+    <button id="soundToggle" class="icon-btn" title="Ses">🔊</button>
+  </header>
+
+  <!-- Alt Etkileşim Alanı -->
+  <footer class="hud-bottom">
+    <p class="toast-msg" id="toastMsg">🔥 Şömineye tıkla... içeride biri var galiba!</p>
+
+    <!-- Bekleme Durumu Butonu -->
+    <button id="openSurpriseBtn" class="btn-cozy">
+      ✨ 2027 Sürprizini Aç
+    </button>
+    <button id="backToRoomBtn" class="btn-cozy hidden">
+      ← Salona Dön
+    </button>
+
+    <!-- Noel Baba Diyalog Kutusu (State 2-4) -->
+    <div id="santaDialog" class="santa-dialog hidden">
+      <div class="santa-speaker">🎅 Noel Baba</div>
+      <p id="santaLine" class="santa-line">Ho Ho Ho... yandık lan!</p>
+      <div id="santaChoices" class="santa-choices">
+        <button id="btnWhereGift" class="btn-chip">🎁 Hediye nerede?</button>
+        <button id="btnJoke" class="btn-chip">😂 Şaka yap</button>
+        <button id="btnPickGift" class="btn-chip gold">✨ Hediye seç</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sürpriz Modal Kartı -->
+  <div id="surpriseModal" class="modal hidden">
+    <div class="modal-card">
+      <button id="closeModalBtn" class="close-btn" aria-label="Kapat">✕</button>
+      <div class="modal-badge">🔥 3D ORMAN EVİNDEN 2027'YE</div>
+      <h1 class="modal-year">2027</h1>
+      <p class="modal-text">
+        Dışarıda kar yağarken içeride şömine başında sıcacık bir yeni yıl!
+        2027 sana hayal ettiğin her güzelliği getirsin. 🥂✨
+      </p>
+      <button id="okGiftBtn" class="btn-cozy">Tamam</button>
+    </div>
+  </div>
+
+  <!-- Kapı Şifre Modalı -->
+  <div id="doorModal" class="modal hidden">
+    <div class="modal-card" id="doorModalCard">
+      <button id="closeDoorModalBtn" class="close-btn" aria-label="Kapat">✕</button>
+      <div class="modal-badge">🚪 SAKIN KAPIYA TIKLAMA</div>
+      <h2 class="door-title" id="doorModalTitle">🔒 Bu Kapı Kilitli</h2>
+      <p class="modal-text" id="doorHintText">
+        💡 İpucu: Ekran kilidimi açan 6 rakam 😊😊
+      </p>
+      <div id="doorLockArea">
+        <input
+          type="password"
+          id="doorPassInput"
+          class="door-input"
+          placeholder="Şifreyi yaz..."
+          autocomplete="off"
+        />
+        <p id="doorErrorMsg" class="door-error"></p>
+        <button id="unlockDoorBtn" class="btn-cozy">🔓 Kapıyı Aç</button>
+      </div>
+      <div id="doorSecretArea" class="fortune-box hidden">
+        <span class="fortune-label">💌 Sadece Senin İçin</span>
+        <p id="doorSecretMsg">Hoş geldin... 2027'de de aklımdasın. ✨</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js, OrbitControls & GLTFLoader (CDN) -->
+  <script src="https://unpkg.com/three@0.147.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://unpkg.com/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
