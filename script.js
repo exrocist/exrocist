@@ -1286,21 +1286,21 @@ scene.add(frameGrp);
 // --- 3B. SAĞ DUVARDA KİLİTLİ KAPI ("SAKIN KAPIYA TIKLAMA") ---
 function createDoorWarningTexture() {
   const c = document.createElement('canvas');
-  c.width = 256;
-  c.height = 128;
+  c.width = 512;
+  c.height = 256;
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#b8101c';
-  ctx.fillRect(0, 0, 256, 128);
+  ctx.fillStyle = '#c4121f';
+  ctx.fillRect(0, 0, 512, 256);
   ctx.strokeStyle = '#ffd166';
-  ctx.lineWidth = 8;
-  ctx.strokeRect(6, 6, 244, 116);
+  ctx.lineWidth = 14;
+  ctx.strokeRect(12, 12, 488, 232);
   ctx.fillStyle = '#ffd166';
-  ctx.font = 'bold 24px sans-serif';
+  ctx.font = 'bold 54px sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('⚠️ SAKIN', 128, 48);
+  ctx.fillText('⚠️ SAKIN', 256, 102);
   ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 22px sans-serif';
-  ctx.fillText('KAPIYA TIKLAMA!', 128, 86);
+  ctx.font = 'bold 48px sans-serif';
+  ctx.fillText('KAPIYA TIKLAMA!', 256, 178);
   const tex = new THREE.CanvasTexture(c);
   tex.encoding = THREE.sRGBEncoding;
   return tex;
@@ -1308,6 +1308,12 @@ function createDoorWarningTexture() {
 
 const doorGroup = new THREE.Group();
 doorGroup.position.set(2.75, 0, -3.12);
+
+const doorWoodMat = new THREE.MeshStandardMaterial({
+  color: 0x6b3e24,
+  roughness: 0.62,
+  metalness: 0.05
+});
 
 const doorFrameL = new THREE.Mesh(createRoundedBox(0.08, 2.26, 0.22, 0.01), whiteWoodMat);
 doorFrameL.position.set(-0.52, 1.13, 0);
@@ -1317,17 +1323,22 @@ const doorFrameT = new THREE.Mesh(createRoundedBox(1.12, 0.1, 0.22, 0.01), white
 doorFrameT.position.set(0, 2.24, 0);
 doorGroup.add(doorFrameL, doorFrameR, doorFrameT);
 
+// Kapıyı ve tabelayı öne çıkaran sıcak aplik ışığı
+const doorLight = new THREE.PointLight(0xffdfb0, 1.6, 4.2, 1.5);
+doorLight.position.set(0, 1.85, 0.85);
+doorGroup.add(doorLight);
+
 // Menteşeden açılan kapı kanadı pivotu
 const doorPivot = new THREE.Group();
 doorPivot.position.set(-0.48, 0, 0.02);
 
-const doorLeaf = new THREE.Mesh(createRoundedBox(0.96, 2.16, 0.06, 0.012), darkBeamMat);
+const doorLeaf = new THREE.Mesh(createRoundedBox(0.96, 2.16, 0.06, 0.012), doorWoodMat);
 doorLeaf.position.set(0.48, 1.09, 0);
 doorLeaf.castShadow = true;
 doorLeaf.userData = { type: 'door' };
 
 [0.62, 1.48].forEach((py) => {
-  const panel = new THREE.Mesh(createRoundedBox(0.68, 0.62, 0.02, 0.01), darkBeamMat);
+  const panel = new THREE.Mesh(createRoundedBox(0.68, 0.62, 0.02, 0.01), doorWoodMat);
   panel.position.set(0.48, py, 0.032);
   panel.userData = { type: 'door' };
   doorPivot.add(panel);
@@ -1335,17 +1346,30 @@ doorLeaf.userData = { type: 'door' };
 });
 
 const knob = new THREE.Mesh(
-  new THREE.SphereGeometry(0.045, 14, 14),
-  new THREE.MeshStandardMaterial({ color: 0xd9a84e, metalness: 0.85, roughness: 0.2 })
+  new THREE.SphereGeometry(0.05, 14, 14),
+  new THREE.MeshStandardMaterial({
+    color: 0xf5c85b,
+    emissive: 0x5c3e08,
+    metalness: 0.85,
+    roughness: 0.2
+  })
 );
-knob.position.set(0.12, 1.02, 0.06);
+knob.position.set(0.12, 1.02, 0.08);
 knob.userData = { type: 'door' };
 
+// Panelin önünde (z = 0.072) net ve hafif ışıklı uyarı tabelası
+const warningTex = createDoorWarningTexture();
 const signPlane = new THREE.Mesh(
-  new THREE.PlaneGeometry(0.56, 0.28),
-  new THREE.MeshStandardMaterial({ map: createDoorWarningTexture(), roughness: 0.5 })
+  new THREE.PlaneGeometry(0.68, 0.34),
+  new THREE.MeshStandardMaterial({
+    map: warningTex,
+    emissive: 0xffffff,
+    emissiveMap: warningTex,
+    emissiveIntensity: 0.55,
+    roughness: 0.4
+  })
 );
-signPlane.position.set(0.48, 1.52, 0.045);
+signPlane.position.set(0.48, 1.52, 0.072);
 signPlane.userData = { type: 'door' };
 
 doorPivot.add(doorLeaf, knob, signPlane);
