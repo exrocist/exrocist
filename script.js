@@ -459,8 +459,8 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0d0807);
 scene.environment = createWarmRoomEnvMap();
 
-const baseCamPos = new THREE.Vector3(3.95, 1.72, 4.15);
-const baseLookAt = new THREE.Vector3(-0.45, 1.25, -0.45);
+const baseCamPos = new THREE.Vector3(4.35, 1.82, 4.55);
+const baseLookAt = new THREE.Vector3(-0.1, 1.25, -0.85);
 const zoomCamPos = new THREE.Vector3(-0.35, 1.05, 0.45);
 const zoomLookAt = new THREE.Vector3(-2.12, 0.28, -1.68);
 
@@ -468,7 +468,17 @@ let isZoomedIn = false;
 let mouseParallax = { x: 0, y: 0 };
 const currentLookAt = baseLookAt.clone();
 
-const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 40);
+function getResponsiveFov() {
+  const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+  return aspect < 1.35 ? 56 : 48;
+}
+
+const camera = new THREE.PerspectiveCamera(
+  getResponsiveFov(),
+  window.innerWidth / window.innerHeight,
+  0.1,
+  40
+);
 camera.position.copy(baseCamPos);
 camera.lookAt(baseLookAt);
 
@@ -2278,6 +2288,7 @@ function animate() {
 animate();
 
 window.addEventListener('resize', () => {
+  camera.fov = getResponsiveFov();
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
