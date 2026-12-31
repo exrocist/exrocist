@@ -1382,6 +1382,27 @@ const signPlane = new THREE.Mesh(
 signPlane.position.set(0.48, 1.52, 0.072);
 signPlane.userData = { type: 'door' };
 
+// Kapının üstünde zıplayan parlak aşağı ok işareti
+const doorArrowGroup = new THREE.Group();
+doorArrowGroup.position.set(0, 2.75, 0.2);
+const arrowMat = new THREE.MeshStandardMaterial({
+  color: 0xffd166,
+  emissive: 0xff9f1c,
+  emissiveIntensity: 1.35,
+  roughness: 0.25
+});
+const arrowShaft = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.28, 0.08), arrowMat);
+arrowShaft.position.y = 0.22;
+arrowShaft.userData = { type: 'door' };
+const arrowHead = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.26, 4), arrowMat);
+arrowHead.rotation.x = Math.PI;
+arrowHead.rotation.y = Math.PI / 4;
+arrowHead.position.y = 0.02;
+arrowHead.userData = { type: 'door' };
+doorArrowGroup.add(arrowShaft, arrowHead);
+doorGroup.add(doorArrowGroup);
+interactables.push(arrowShaft, arrowHead);
+
 doorPivot.add(doorLeaf, knob, signPlane);
 doorGroup.add(doorPivot);
 interactables.push(doorLeaf, knob, signPlane);
@@ -2156,6 +2177,8 @@ function animate() {
   // Kapı açılma animasyonu
   const targetDoorRot = doorOpen ? -Math.PI * 0.55 : 0;
   doorPivot.rotation.y += (targetDoorRot - doorPivot.rotation.y) * 0.08;
+  doorArrowGroup.visible = !doorOpen;
+  doorArrowGroup.position.y = 2.72 + Math.sin(t * 4.2) * 0.11;
 
   const targetPos = tgtP.clone();
   targetPos.x += mouseParallax.x * 0.14;
