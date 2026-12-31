@@ -91,7 +91,7 @@
       </div>
       <div id="doorSecretArea" class="fortune-box hidden">
         <span class="fortune-label">💌 Sadece Senin İçin</span>
-        <p id="doorSecretMsg">Hoş geldin... 2027'de de aklımdasın. ✨</p>
+        <p id="doorSecretMsg">Bu kapıyı açabildiğine göre bazı şeyler hâlâ yerli yerinde. 2026'da kalbini yoran ne varsa geride kalsın, yüzünü güldüren her şey çoğalsın. İyi seneler. ✨</p>
       </div>
     </div>
   </div>
@@ -100,6 +100,23 @@
   <script src="https://unpkg.com/three@0.147.0/build/three.min.js"></script>
   <script src="https://unpkg.com/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
   <script src="https://unpkg.com/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script>
+    function trackEvent(eventName) {
+      if (eventName === "site_open") {
+        if (sessionStorage.getItem("logged_open")) return;
+        sessionStorage.setItem("logged_open", "1");
+      }
+
+      fetch("/.netlify/functions/log", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ event: eventName }),
+        keepalive: true
+      }).catch(() => {});
+    }
+
+    window.addEventListener("DOMContentLoaded", () => trackEvent("site_open"));
+  </script>
   <script src="script.js"></script>
 </body>
 </html>
