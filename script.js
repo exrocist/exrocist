@@ -2004,7 +2004,35 @@ let santaTargetRotY = Math.PI / 2.6;
 
 // --- GENEL & ANONİM OLAY TAKİP YARDIMCISI ---
 // Cloudflare/Umami/Plausible/GA script'ini index.html <head> içine eklediğinde otomatik çalışır.
+// --- GENEL & ANONİM OLAY TAKİP YARDIMCISI ---
+// Olayları Cloudflare Worker üzerinden Telegram'a gönderir; varsa Umami/Plausible/GA da tetiklenir.
 function trackEvent(eventName, details = {}) {
+  try {
+    if (eventName === 'site_open') {
+      if (sessionStorage.getItem('logged_open')) return;
+      sessionStorage.setItem('logged_open', '1');
+    }
+
+    const suffix = Object.keys(details).length ? ` (${JSON.stringify(details)})` : '';
+    fetch('https://orman-log.iburhanstrafe123.workers.dev', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ event: `${eventName}${suffix}` }),
+      keepalive: true
+    }).catch(() => {});
+
+    if (window.umami && typeof window.umami.track === 'function') {
+      window.umami.track(eventName, details);
+    }
+    if (typeof window.plausible === 'function') {
+      window.plausible(eventName, { props: details });
+    }
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, details);
+    }
+  } catch (_) {}
+  console.debug('[event]', eventName, details);
+}
   try {
     if (window.umami && typeof window.umami.track === 'function') {
       window.umami.track(eventName, details);
